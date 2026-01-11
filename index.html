@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Delights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Basic Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #ffe6f0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background-color: #ffb6c1;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header p { font-size: 1.2rem; margin-top: 10px; color: #fff7f7; }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff69b4;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      background-color: #ffe6f0;
+    }
+
+    nav a:hover { background-color: #ff69b4; color: #fff; }
+
+    /* Main Content */
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background-color: #fff0f6;
+      border-radius: 25px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .section:hover { transform: translateY(-5px); }
+
+    .section h2 { color: #ff69b4; margin-bottom: 15px; }
+    .section p { color: #555; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: #ff69b4;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn:hover { background-color: #ff85c1; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #ffb6c1;
+      color: #fff;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      margin-top: 40px;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    .cute-icon { font-size: 1.5rem; margin-right: 8px; color: #ff69b4; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sweet Delights</h1>
+    <p>Your cozy corner for all things sugary and cute 🍰</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p>Sweet Delights is your go-to destination for discovering irresistible recipes, helpful baking tips, and inspiration 
+      for every occasion. Our goal is to create a welcoming platform where dessert lovers can easily share, discover, and learn new recipes, inspire creativity in baking, and build a supportive community centered around the joy of making and enjoying sweet treats.</p>
+      <a href="recipes.html" class="btn">See Recipes</a>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Have questions, ideas, or want to share your own sweet creations? We'd love to hear from you! 💌</p>
+      <a href="mailto:info@sweetdelights.com" class="btn">Email Us</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Sweet Delights, 2026. Founded by Mirai, Gabe, Rei, Chao, & Drei. ^_^
+  </footer>
+
+</body>
+</html>

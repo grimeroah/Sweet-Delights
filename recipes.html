@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Delights - Recipes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Basic Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #ffe6f0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background-color: #ffb6c1;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header p { font-size: 1.2rem; margin-top: 10px; color: #fff7f7; }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff69b4;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      background-color: #ffe6f0;
+    }
+
+    nav a:hover { background-color: #ff69b4; color: #fff; }
+
+    /* Grid Layout for Recipes */
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .recipe-card {
+      background-color: #fff0f6;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .recipe-card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .recipe-card-content h2 {
+      color: #ff69b4;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .recipe-card-content p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #ffb6c1;
+      color: #fff;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      margin-top: 40px;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #fff0f6;
+      border-radius: 25px;
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      position: relative;
+      text-align: left;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .modal-content h2 {
+      color: #ff69b4;
+      margin-bottom: 15px;
+    }
+
+    .modal-content ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .modal-content ol {
+      padding-left: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ff69b4;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sweet Delights Recipes</h1>
+    <p>Delicious treats for every occasion 🧁</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <div class="recipe-grid">
+      <!-- Recipe 1 -->
+      <div class="recipe-card" data-recipe="chocolate">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c" alt="Chocolate Cake">
+        <div class="recipe-card-content">
+          <h2>Chocolate Cake</h2>
+          <p>Indulge in this rich, moist, and fudgy chocolate cake—decadent, melt-in-your-mouth chocolate perfection in every bite.</p>
+        </div>
+      </div>
+
+      <!-- Recipe 2 -->
+      <div class="recipe-card" data-recipe="pancakes">
+        <img src="https://brokenovenbaking.com/wp-content/uploads/2023/01/cinnamon-honey-pancakes-8-1.jpg" alt="Soft Pancakes">
+        <div class="recipe-card-content">
+          <h2>Soft Pancakes</h2>
+          <p>Fluffy, golden pancakes stacked high, soft on the inside with a light, buttery finish.</p>
+        </div>
+      </div>
+
+      <!-- Recipe 3 -->
+      <div class="recipe-card" data-recipe="mango">
+        <img src="https://img.buzzfeed.com/thumbnailer-prod-us-east-1/video-api/assets/317402.jpg?resize=1200:*" alt="Mango Graham">
+        <div class="recipe-card-content">
+          <h2>Mango Graham</h2>
+          <p>Layers of sweet mango, creamy filling, and crunchy graham make this dessert a tropical delight.</p>
+        </div>
+      </div>
+
+      <!-- Recipe 4 -->
+      <div class="recipe-card" data-recipe="sorbet">
+        <img src="https://chocolatecoveredkatie.com/wp-content/uploads/2024/06/Strawberry-Sorbet-Recipe.jpg" alt="Strawberry Sorbet">
+        <div class="recipe-card-content">
+          <h2>Strawberry Sorbet</h2>
+          <p>Refreshing and fruity, this sorbet is a cool, vibrant burst of flavor in every spoonful.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="recipeModal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 id="modalTitle">Recipe Title</h2>
+      <h3>Ingredients:</h3>
+      <ul id="modalIngredients"></ul>
+      <h3>Steps:</h3>
+      <ol id="modalSteps"></ol>
+    </div>
+  </div>
+
+  <footer>
+    &copy; Sweet Delights, 2026. Founded by Mirai, Gabe, Rei, Chao, & Drei. ^_^
+  </footer>
+
+  <script>
+    const recipes = {
+      chocolate: {
+        title: "Chocolate Cake",
+        ingredients: [
+          "2 cups all-purpose flour",
+          "2 cups sugar",
+          "3/4 cup cocoa powder",
+          "2 tsp baking powder",
+          "1 tsp baking soda",
+          "1/2 tsp salt",
+          "1 cup milk",
+          "1/2 cup vegetable oil",
+          "2 eggs",
+          "2 tsp vanilla extract",
+          "1 cup boiling water"
+        ],
+        steps: [
+          "Preheat oven to 350°F (175°C) and grease your cake pans.",
+          "Mix dry ingredients together in a large bowl.",
+          "Add milk, oil, eggs, and vanilla. Beat until smooth.",
+          "Stir in boiling water (batter will be thin).",
+          "Pour into pans and bake for 30-35 minutes.",
+          "Cool before frosting."
+        ]
+      },
+      pancakes: {
+        title: "Soft Pancakes",
+        ingredients: [
+          "1 1/2 cups all-purpose flour",
+          "3 1/2 tsp baking powder",
+          "1 tsp salt",
+          "1 tbsp sugar",
+          "1 1/4 cups milk",
+          "1 egg",
+          "3 tbsp butter, melted"
+        ],
+        steps: [
+          "Mix flour, baking powder, salt, and sugar in a bowl.",
+          "Whisk in milk, egg, and melted butter until smooth.",
+          "Heat a lightly oiled griddle over medium heat.",
+          "Pour batter onto griddle and cook until bubbles form.",
+          "Flip and cook until golden brown."
+        ]
+      },
+      mango: {
+        title: "Mango Graham",
+        ingredients: [
+          "2 packs graham crackers",
+          "2 cups whipped cream",
+          "3 cups diced ripe mango",
+          "1/2 cup condensed milk"
+        ],
+        steps: [
+          "Layer graham crackers at the bottom of a dish.",
+          "Mix whipped cream and condensed milk, spread over crackers.",
+          "Add a layer of diced mango.",
+          "Repeat layers and chill before serving."
+        ]
+      },
+      sorbet: {
+        title: "Strawberry Sorbet",
+        ingredients: [
+          "4 cups strawberries, hulled",
+          "1 cup sugar",
+          "1 cup water",
+          "1 tbsp lemon juice"
+        ],
+        steps: [
+          "Blend strawberries until smooth.",
+          "Make simple syrup: heat sugar and water until dissolved.",
+          "Mix syrup, strawberry puree, and lemon juice.",
+          "Freeze mixture, stirring occasionally until firm."
+        ]
+      }
+    };
+
+    const modal = document.getElementById("recipeModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalIngredients = document.getElementById("modalIngredients");
+    const modalSteps = document.getElementById("modalSteps");
+    const closeBtn = document.querySelector(".close-btn");
+
+    document.querySelectorAll(".recipe-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const recipeKey = card.getAttribute("data-recipe");
+        const recipe = recipes[recipeKey];
+        modalTitle.textContent = recipe.title;
+
+        modalIngredients.innerHTML = recipe.ingredients.map(i => `<li>${i}</li>`).join("");
+        modalSteps.innerHTML = recipe.steps.map(s => `<li>${s}</li>`).join("");
+
+        modal.style.display = "flex";
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target == modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

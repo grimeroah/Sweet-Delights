@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Sweet Delights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #ffe6f0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background-color: #ffb6c1;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #fff7f7;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff69b4;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      background-color: #ffe6f0;
+    }
+
+    nav a:hover {
+      background-color: #ff69b4;
+      color: #fff;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background-color: #fff0f6;
+      border-radius: 25px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      color: #ff69b4;
+      margin-bottom: 15px;
+    }
+
+    .section p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 15px;
+      border: 1px solid #ffb6c1;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      resize: none;
+    }
+
+    textarea {
+      min-height: 150px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #ff69b4;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #ff85c1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #ffb6c1;
+      color: #fff;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      margin-top: 40px;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sweet Delights</h1>
+    <p>Send us your recommendations or reviews! 💌</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you! Share your ideas, feedback, or your favorite sweet creations.</p>
+      
+      <!-- Contact Form -->
+      <form action="mailto:info@sweetdelights.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Sweet Delights, 2026. Founded by Mirai, Gabe, Rei, Chao, & Drei. ^_^
+  </footer>
+
+</body>
+</html>
